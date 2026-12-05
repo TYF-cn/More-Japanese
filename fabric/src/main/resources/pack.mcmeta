@@ -1,0 +1,30 @@
+{
+  "pack": {
+    "pack_format": 75,
+    "min_format": 75,
+    "max_format": 75,
+    "description": "more Japanese language pack"
+  },
+  "language": {
+    "nch": {
+      "name": "偽中国語",
+      "region": "日本",
+      "bidirectional": false
+    },
+    "kne": {
+      "name": "カタカナエイゴ",
+      "region": "日本",
+      "bidirectional": false
+    },
+    "kjn": {
+      "name": "純仮名日本語",
+      "region": "日本",
+      "bidirectional": false
+    },
+    "romaji": {
+      "name": "ローマ字",
+      "region": "日本",
+      "bidirectional": false
+    }
+  }
+}

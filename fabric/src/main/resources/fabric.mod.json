@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "more_japanese",
+  "version": "${version}",
+  "name": "more Japanese",
+  "description": "Adds four custom languages: 偽中国語 (kanji, zero kana), カタカナエイゴ (English katakana transcription), 純仮名日本語 (real Japanese written in kana only), and ローマ字 (Hepburn romaji). Vanilla languages untouched.",
+  "authors": [
+    "TYF"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.tyf.morejapanese.MoreJapaneseClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=1.21.11 <1.21.12",
+    "java": ">=21"
+  },
+  "mixins": [
+    "more_japanese.mixins.json"
+  ],
+  "icon": "assets/more_japanese/icon/icon.png",
+  "contact": {
+    "homepage": "https://modrinth.com/user/TYF."
+  }
+}
