@@ -1,0 +1,76 @@
+more Japanese 1.21.11 Fabric and Quilt source code
+
+
+WHAT IS IN THIS PACKAGE
+
+Two Gradle projects for the same mod, one per loader.
+
+fabric folder
+  Fabric build, fabric-loom 1.11.8, Fabric Loader 0.16.14, official Mojang mappings.
+
+quilt folder
+  Quilt build, fabric-loom-remap 1.14.10, Quilt Loader 0.30.2, official Mojang mappings.
+
+Both projects are set to mod_version 1.0.0 and minecraft_version 1.21.11.
+There are no comments anywhere in the code. The Java sources, build.gradle, settings.gradle, gradle.properties and the wrapper scripts were all stripped. The only line kept in gradlew that starts with a hash is the shebang, because the script cannot run without it.
+
+
+THE FOUR LANGUAGE CODES
+
+nch    偽中国語, Japanese style kanji with no kana
+kne    カタカナエイゴ, English words written in katakana
+kjn    純仮名日本語, real Japanese written in kana only
+romaji ローマ字, the official Japanese translation in Hepburn romaji
+
+The language list is registered through the language section of pack.mcmeta.
+LanguageManagerMixin also registers the four languages when that section is missing and activates the handwritten translation when one of the four is selected.
+
+
+HOW TO BUILD
+
+You need JDK 21. Run java -version first and make sure it reports 21.
+
+On Windows
+  Open the fabric or quilt folder and double click gradlew.bat.
+  Or open cmd in that folder and run: gradlew.bat build
+
+On Linux or macOS
+  Open a terminal in the folder and run: ./gradlew build
+
+Output goes to build/libs
+  fabric/build/libs/more-japanese-1.21.11-1.0.0.jar
+  quilt/build/libs/more-japanese-1.21.11-1.0.0-quilt.jar
+
+
+ABOUT DOWNLOADS
+
+The Gradle wrapper properties in both projects point to the Tencent Cloud mirror, so services.gradle.org is never contacted.
+Fabric uses Gradle 8.14 and Quilt uses Gradle 9.8.0. The wrapper downloads the right one on the first build.
+Maven dependencies still come from maven.fabricmc.net and maven.quiltmc.org. Both are reachable from mainland China. If a build stalls there, the connection to those two hosts is the problem, not the project.
+
+
+WHAT WAS VERIFIED
+
+Both projects were built again with the comment free sources before packing.
+Quilt reported BUILD SUCCESSFUL and produced more-japanese-1.21.11-1.0.0-quilt.jar, 530879 bytes.
+Fabric reported BUILD SUCCESSFUL and produced more-japanese-1.21.11-1.0.0.jar, 458339 bytes.
+The version field inside quilt.mod.json and fabric.mod.json expands to 1.0.0 in the built jars.
+Both wrappers were stripped of comments and then used for one more successful build, so the wrapper scripts still work.
+
+
+PROJECT LAYOUT
+
+Every project uses the standard Gradle layout.
+
+build.gradle
+settings.gradle
+gradle.properties
+gradlew
+gradlew.bat
+gradle/wrapper/gradle-wrapper.jar
+gradle/wrapper/gradle-wrapper.properties
+LICENSE
+src/main/java/com/tyf/morejapanese/
+src/main/resources/
+
+The main sources are JpLanguage, LanguageSupport and the loader entry class, plus the three mixin classes in the mixin package.
