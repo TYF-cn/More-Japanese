@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "quilt_loader": {
+    "group": "com.tyf",
+    "id": "more_japanese",
+    "version": "${version}",
+    "metadata": {
+      "name": "more Japanese",
+      "description": "四門の自作言語（偽中国語 / カタカナエイゴ / 純仮名日本語 / ローマ字）を追加する。クライアント専用。",
+      "contributors": {
+        "TYF": "Owner"
+      },
+      "contact": {
+        "homepage": "https://modrinth.com/user/TYF.",
+        "issues": "https://github.com/TYF-mc/more-japanese/issues",
+        "sources": "https://github.com/TYF-mc/more-japanese"
+      },
+      "license": "MIT",
+      "icon": "assets/more_japanese/icon/icon.png"
+    },
+    "intermediate_mappings": "net.fabricmc:intermediary",
+    "entrypoints": {
+      "client": [
+        "com.tyf.morejapanese.MoreJapaneseClient"
+      ]
+    },
+    "minecraft": {
+      "environment": "client"
+    },
+    "depends": [
+      {
+        "id": "quilt_loader",
+        "versions": ">=0.30.0"
+      },
+      {
+        "id": "minecraft",
+        "versions": "1.21.11"
+      },
+      {
+        "id": "java",
+        "versions": ">=21"
+      }
+    ]
+  },
+  "mixin": "more_japanese.mixins.json"
+}

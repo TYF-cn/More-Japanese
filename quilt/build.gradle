@@ -1,0 +1,63 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    maven {
+        name = 'Quilt'
+        url = 'https://maven.quiltmc.org/repository/release'
+    }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+
+    compileOnly "org.quiltmc:quilt-loader:${project.loader_version}"
+
+    compileOnly "net.fabricmc:sponge-mixin:0.16.5+mixin.0.8.7"
+    compileOnly "io.github.llamalad7:mixinextras-common:0.5.5"
+}
+
+loom {
+    mixin {
+
+        useLegacyMixinAp = false
+    }
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("quilt.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = "UTF-8"
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
+
+remapJar {
+    archiveFileName = "more-japanese-${project.mc_series}-${project.mod_version}-quilt.jar"
+}
